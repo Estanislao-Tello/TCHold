@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task & Tickets</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+
+            {# ── Marca ── #}
+            <a href="{% url 'tickets:ticket_list' %}" class="site-header__brand">
+                <span class="site-header__brand-name">Task & Tickets</span>
+                <span class="site-header__brand-tag">v1</span>
+            </a>
+
+            {# ── Nav ── #}
+            <nav class="site-nav">
+                <a href="{% url 'tickets:ticket_list' %}" class="site-nav__link">Tickets</a>
+                <span class="site-nav__spacer"></span>
+
+                {# ── Usuario / Logout ── #}
+                {% if user.is_authenticated %}
+                    <div class="site-header__logout">
+                        <span class="site-header__user">{{ user.username }}</span>
+                        <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-logout">Salir</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    {# ── Mensajes globales ── #}
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="message message--{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {# ── Contenido ── #}
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'ticket_manage.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="manage-page">
+
+  {# ── Back ── #}
+  <a href="{% url 'tickets:ticket_detail' ticket.id %}" class="manage-back">Volver al ticket</a>
+
+  {# ── Header ── #}
+  <div class="manage-header">
+    <p class="manage-header__eyebrow">#{{ ticket.id }}</p>
+    <h2 class="manage-header__title">{{ ticket.title }}</h2>
+  </div>
+
+  {# ── Formulario ── #}
+  <div class="manage-card">
+    <p class="manage-card__label">Editar ticket</p>
+
+    <form method="post" class="manage-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="manage-form-footer">
+        <a href="{% url 'tickets:ticket_detail' ticket.id %}" class="btn-cancel">Cancelar</a>
+        <button type="submit" class="btn-save">Guardar cambios</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}

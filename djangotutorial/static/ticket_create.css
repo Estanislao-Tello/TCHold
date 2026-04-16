@@ -1,0 +1,214 @@
+/* ============================================
+   TICKET CREATE — misma línea gráfica
+   ============================================ */
+
+   @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Figtree:wght@300;400;500;600&display=swap');
+
+   :root {
+     --bg:          #f5f2ee;
+     --surface:     #fffefb;
+     --surface-2:   #f0ece5;
+     --border:      #e2ddd6;
+     --text-primary:   #1a1814;
+     --text-secondary: #6b6560;
+     --text-muted:     #9e9890;
+     --accent:      #3d5a80;
+     --accent-hover:#2e4460;
+     --shadow-sm:   0 1px 3px rgba(26,24,20,.06), 0 1px 2px rgba(26,24,20,.04);
+     --shadow-md:   0 4px 16px rgba(26,24,20,.08), 0 1px 4px rgba(26,24,20,.05);
+     --radius:      10px;
+     --radius-sm:   6px;
+     --transition:  0.18s ease;
+   }
+   
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   
+   body {
+     background-color: var(--bg);
+     color: var(--text-primary);
+     font-family: 'Figtree', sans-serif;
+     font-size: 15px;
+     line-height: 1.6;
+     -webkit-font-smoothing: antialiased;
+   }
+   
+   /* ── Layout ── */
+   .create-page {
+     max-width: 620px;
+     margin: 0 auto;
+     padding: 48px 32px 80px;
+     animation: fadeUp .35s ease both;
+   }
+   
+   @keyframes fadeUp {
+     from { opacity: 0; transform: translateY(12px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   /* ── Back ── */
+   .create-back {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     font-size: 13px;
+     color: var(--text-muted);
+     text-decoration: none;
+     margin-bottom: 24px;
+     transition: color var(--transition);
+   }
+   .create-back::before { content: '←'; }
+   .create-back:hover { color: var(--accent); }
+   
+   /* ── Header ── */
+   .create-header {
+     margin-bottom: 28px;
+     padding-bottom: 22px;
+     border-bottom: 1.5px solid var(--border);
+   }
+   
+   .create-header__eyebrow {
+     font-size: 11px;
+     font-weight: 600;
+     letter-spacing: 0.7px;
+     text-transform: uppercase;
+     color: var(--text-muted);
+     margin-bottom: 6px;
+   }
+   
+   .create-header__title {
+     font-family: 'Lora', Georgia, serif;
+     font-size: 26px;
+     font-weight: 600;
+     letter-spacing: -0.3px;
+     color: var(--text-primary);
+     line-height: 1.25;
+   }
+   
+   /* ── Card ── */
+   .create-card {
+     background: var(--surface);
+     border: 1.5px solid var(--border);
+     border-radius: var(--radius);
+     box-shadow: var(--shadow-md);
+     padding: 28px 32px 32px;
+   }
+   
+   /* ── Form Django as_p ── */
+   .create-form p {
+     display: flex;
+     flex-direction: column;
+     gap: 6px;
+     margin-bottom: 18px;
+   }
+   
+   .create-form p:last-of-type { margin-bottom: 0; }
+   
+   .create-form label {
+     font-size: 12px;
+     font-weight: 600;
+     letter-spacing: 0.4px;
+     text-transform: uppercase;
+     color: var(--text-muted);
+   }
+   
+   .create-form input[type="text"],
+   .create-form input[type="email"],
+   .create-form input[type="number"],
+   .create-form textarea,
+   .create-form select {
+     width: 100%;
+     background: var(--surface-2);
+     border: 1.5px solid var(--border);
+     border-radius: var(--radius-sm);
+     padding: 10px 14px;
+     font-family: 'Figtree', sans-serif;
+     font-size: 14px;
+     color: var(--text-primary);
+     outline: none;
+     transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+     appearance: none;
+     -webkit-appearance: none;
+   }
+   
+   .create-form select {
+     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%239e9890' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+     background-repeat: no-repeat;
+     background-position: right 14px center;
+     padding-right: 36px;
+     cursor: pointer;
+   }
+   
+   .create-form textarea {
+     resize: vertical;
+     min-height: 120px;
+   }
+   
+   .create-form input:focus,
+   .create-form textarea:focus,
+   .create-form select:focus {
+     border-color: var(--accent);
+     box-shadow: 0 0 0 3px rgba(61,90,128,.12);
+     background: var(--surface);
+   }
+   
+   /* ── Footer ── */
+   .create-form-footer {
+     margin-top: 24px;
+     padding-top: 20px;
+     border-top: 1px solid var(--border);
+     display: flex;
+     align-items: center;
+     justify-content: flex-end;
+     gap: 10px;
+   }
+   
+   .btn-cancel {
+     display: inline-flex;
+     align-items: center;
+     text-decoration: none;
+     padding: 9px 18px;
+     border-radius: var(--radius-sm);
+     font-family: 'Figtree', sans-serif;
+     font-size: 14px;
+     font-weight: 500;
+     color: var(--text-secondary);
+     background: var(--surface-2);
+     border: 1.5px solid var(--border);
+     transition: background var(--transition), color var(--transition);
+     cursor: pointer;
+   }
+   .btn-cancel:hover {
+     background: var(--border);
+     color: var(--text-primary);
+   }
+   
+   .btn-create {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+     background: var(--accent);
+     color: #fff;
+     border: none;
+     padding: 10px 22px;
+     border-radius: var(--radius-sm);
+     font-family: 'Figtree', sans-serif;
+     font-size: 14px;
+     font-weight: 500;
+     cursor: pointer;
+     box-shadow: var(--shadow-sm);
+     transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+   }
+   .btn-create::before { content: '+'; font-size: 17px; font-weight: 300; line-height: 1; }
+   .btn-create:hover {
+     background: var(--accent-hover);
+     transform: translateY(-1px);
+     box-shadow: var(--shadow-md);
+   }
+   .btn-create:active { transform: translateY(0); }
+   
+   /* ── Responsivo ── */
+   @media (max-width: 600px) {
+     .create-page { padding: 24px 16px 60px; }
+     .create-card { padding: 20px 18px 24px; }
+     .create-header__title { font-size: 21px; }
+   }

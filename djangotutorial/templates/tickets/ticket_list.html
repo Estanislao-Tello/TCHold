@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'ticket_list.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="ticket-page">
+
+  <div class="ticket-header">
+    <h2 class="ticket-header__title">
+      <span>Soporte</span>
+      Listado de tickets
+    </h2>
+    <a href="{% url 'tickets:ticket_create' %}" class="btn-create">
+      Crear ticket
+    </a>
+  </div>
+
+  {% if tickets %}
+    <div class="ticket-table-wrapper">
+      <table class="ticket-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Estado</th>
+            <th>Prioridad</th>
+            <th>Cliente</th>
+            <th>Agente</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for ticket in tickets %}
+            <tr>
+
+              {# ── ID ── #}
+              <td>
+                <span class="ticket-id">#{{ ticket.id }}</span>
+              </td>
+
+              {# ── Título ── #}
+              <td>
+                <span class="ticket-title">{{ ticket.title }}</span>
+              </td>
+
+              {# ── Estado ── #}
+              <td>
+                {% with status=ticket.status %}
+                  {% if status == 'open' or status == 'abierto' %}
+                    <span class="badge badge--open">{{ ticket.get_status_display }}</span>
+                  {% elif status == 'closed' or status == 'cerrado' %}
+                    <span class="badge badge--closed">{{ ticket.get_status_display }}</span>
+                  {% elif status == 'in_progress' or status == 'en_progreso' %}
+                    <span class="badge badge--progress">{{ ticket.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge badge--pending">{{ ticket.get_status_display }}</span>
+                  {% endif %}
+                {% endwith %}
+              </td>
+
+              {# ── Prioridad ── #}
+              <td>
+                {% with priority=ticket.priority %}
+                  {% if priority == 'high' or priority == 'alta' %}
+                    <span class="badge badge--high">{{ ticket.get_priority_display }}</span>
+                  {% elif priority == 'medium' or priority == 'media' %}
+                    <span class="badge badge--medium">{{ ticket.get_priority_display }}</span>
+                  {% else %}
+                    <span class="badge badge--low">{{ ticket.get_priority_display }}</span>
+                  {% endif %}
+                {% endwith %}
+              </td>
+
+              {# ── Cliente ── #}
+              <td>
+                <div class="ticket-user">
+                  <div class="ticket-user__avatar">
+                    {{ ticket.client.username|first|upper }}
+                  </div>
+                  <span class="ticket-user__name">{{ ticket.client.username }}</span>
+                </div>
+              </td>
+
+              {# ── Agente ── #}
+              <td>
+                {% if ticket.agent %}
+                  <div class="ticket-user">
+                    <div class="ticket-user__avatar">
+                      {{ ticket.agent.username|first|upper }}
+                    </div>
+                    <span class="ticket-user__name">{{ ticket.agent.username }}</span>
+                  </div>
+                {% else %}
+                  <div class="ticket-user ticket-user--unassigned">
+                    <div class="ticket-user__avatar">—</div>
+                    <span class="ticket-user__name">Sin asignar</span>
+                  </div>
+                {% endif %}
+              </td>
+
+              {# ── Acciones ── #}
+              <td>
+                <div class="ticket-actions">
+                  <a href="{% url 'tickets:ticket_detail' ticket.id %}" class="btn-action btn-action--ver">
+                    Ver
+                  </a>
+                  <a href="{% url 'tickets:ticket_manage' ticket.id %}" class="btn-action btn-action--gestionar">
+                    Gestionar
+                  </a>
+                </div>
+              </td>
+
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  {% else %}
+    <div class="ticket-empty">
+      <div class="ticket-empty__icon">📋</div>
+      <p>No hay tickets cargados todavía.</p>
+      <a href="{% url 'tickets:ticket_create' %}" class="btn-create">
+        Crear el primero
+      </a>
+    </div>
+  {% endif %}
+
+</div>
+{% endblock %}

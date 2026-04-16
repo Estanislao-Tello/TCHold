@@ -1,0 +1,375 @@
+/* ============================================
+   TICKET LIST — Estilo Notion-inspired refinado
+   Paleta: crema cálida + negro profundo + acento azul pizarra
+   ============================================ */
+
+   @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Mono:wght@400;500&family=Figtree:wght@300;400;500;600&display=swap');
+
+   /* ── Variables ── */
+   :root {
+     --bg:          #f5f2ee;
+     --surface:     #fffefb;
+     --surface-2:   #f0ece5;
+     --border:      #e2ddd6;
+     --border-dark: #c8c2b8;
+     --text-primary:   #1a1814;
+     --text-secondary: #6b6560;
+     --text-muted:     #9e9890;
+     --accent:      #3d5a80;
+     --accent-hover:#2e4460;
+     --accent-light:#e8eef5;
+     --danger:      #c0392b;
+     --success:     #2d6a4f;
+     --warning:     #b5631a;
+     --badge-open-bg:    #e8f4ea;
+     --badge-open-fg:    #2d6a4f;
+     --badge-closed-bg:  #f0ece5;
+     --badge-closed-fg:  #6b6560;
+     --badge-progress-bg:#fff3e0;
+     --badge-progress-fg:#b5631a;
+     --badge-pending-bg: #e8eef5;
+     --badge-pending-fg: #3d5a80;
+     --prio-high-bg:  #fdecea;
+     --prio-high-fg:  #c0392b;
+     --prio-med-bg:   #fff3e0;
+     --prio-med-fg:   #b5631a;
+     --prio-low-bg:   #e8f4ea;
+     --prio-low-fg:   #2d6a4f;
+     --shadow-sm:   0 1px 3px rgba(26,24,20,.06), 0 1px 2px rgba(26,24,20,.04);
+     --shadow-md:   0 4px 16px rgba(26,24,20,.08), 0 1px 4px rgba(26,24,20,.05);
+     --radius:      10px;
+     --radius-sm:   6px;
+     --transition:  0.18s ease;
+   }
+   
+   /* ── Reset base ── */
+   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+   
+   body {
+     background-color: var(--bg);
+     color: var(--text-primary);
+     font-family: 'Figtree', sans-serif;
+     font-size: 15px;
+     line-height: 1.6;
+     -webkit-font-smoothing: antialiased;
+   }
+   
+   /* ── Contenedor principal ── */
+   .ticket-page {
+     max-width: 1100px;
+     margin: 0 auto;
+     padding: 48px 32px 80px;
+   }
+   
+   /* ── Header ── */
+   .ticket-header {
+     display: flex;
+     align-items: flex-end;
+     justify-content: space-between;
+     margin-bottom: 32px;
+     padding-bottom: 24px;
+     border-bottom: 1.5px solid var(--border);
+     gap: 16px;
+     flex-wrap: wrap;
+   }
+   
+   .ticket-header__title {
+     font-family: 'Lora', Georgia, serif;
+     font-size: 28px;
+     font-weight: 600;
+     letter-spacing: -0.4px;
+     color: var(--text-primary);
+     line-height: 1.2;
+   }
+   
+   .ticket-header__title span {
+     display: block;
+     font-family: 'Figtree', sans-serif;
+     font-size: 13px;
+     font-weight: 400;
+     color: var(--text-muted);
+     letter-spacing: 0.4px;
+     text-transform: uppercase;
+     margin-bottom: 4px;
+   }
+   
+   /* ── Botón crear ticket ── */
+   .btn-create {
+     display: inline-flex;
+     align-items: center;
+     gap: 8px;
+     background: var(--accent);
+     color: #fff;
+     text-decoration: none;
+     padding: 9px 18px;
+     border-radius: var(--radius-sm);
+     font-family: 'Figtree', sans-serif;
+     font-size: 14px;
+     font-weight: 500;
+     letter-spacing: 0.1px;
+     box-shadow: var(--shadow-sm);
+     transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+     white-space: nowrap;
+   }
+   
+   .btn-create::before {
+     content: '+';
+     font-size: 18px;
+     line-height: 1;
+     font-weight: 300;
+   }
+   
+   .btn-create:hover {
+     background: var(--accent-hover);
+     transform: translateY(-1px);
+     box-shadow: var(--shadow-md);
+   }
+   
+   .btn-create:active {
+     transform: translateY(0);
+   }
+   
+   /* ── Tabla ── */
+   .ticket-table-wrapper {
+     background: var(--surface);
+     border: 1.5px solid var(--border);
+     border-radius: var(--radius);
+     box-shadow: var(--shadow-md);
+     overflow: hidden;
+   }
+   
+   .ticket-table {
+     width: 100%;
+     border-collapse: collapse;
+     font-size: 14px;
+   }
+   
+   /* Cabecera */
+   .ticket-table thead {
+     background: var(--surface-2);
+     border-bottom: 1.5px solid var(--border);
+   }
+   
+   .ticket-table thead th {
+     padding: 11px 16px;
+     text-align: left;
+     font-family: 'Figtree', sans-serif;
+     font-size: 11.5px;
+     font-weight: 600;
+     letter-spacing: 0.6px;
+     text-transform: uppercase;
+     color: var(--text-muted);
+     white-space: nowrap;
+     user-select: none;
+   }
+   
+   .ticket-table thead th:first-child { padding-left: 20px; }
+   .ticket-table thead th:last-child  { padding-right: 20px; text-align: right; }
+   
+   /* Filas */
+   .ticket-table tbody tr {
+     border-bottom: 1px solid var(--border);
+     transition: background var(--transition);
+   }
+   
+   .ticket-table tbody tr:last-child { border-bottom: none; }
+   
+   .ticket-table tbody tr:hover { background: #faf8f4; }
+   
+   .ticket-table td {
+     padding: 13px 16px;
+     vertical-align: middle;
+     color: var(--text-primary);
+   }
+   
+   .ticket-table td:first-child { padding-left: 20px; }
+   .ticket-table td:last-child  { padding-right: 20px; }
+   
+   /* Columna ID */
+   .ticket-id {
+     font-family: 'DM Mono', monospace;
+     font-size: 12px;
+     color: var(--text-muted);
+     font-weight: 500;
+   }
+   
+   /* Columna Título */
+   .ticket-title {
+     font-weight: 500;
+     color: var(--text-primary);
+     max-width: 260px;
+   }
+   
+   /* ── Badges de estado ── */
+   .badge {
+     display: inline-flex;
+     align-items: center;
+     gap: 5px;
+     padding: 3px 9px;
+     border-radius: 20px;
+     font-size: 12px;
+     font-weight: 500;
+     letter-spacing: 0.1px;
+     white-space: nowrap;
+   }
+   
+   .badge::before {
+     content: '';
+     width: 6px;
+     height: 6px;
+     border-radius: 50%;
+     flex-shrink: 0;
+   }
+   
+   /* Estados */
+   .badge--open     { background: var(--badge-open-bg);     color: var(--badge-open-fg); }
+   .badge--open::before     { background: var(--badge-open-fg); }
+   .badge--closed   { background: var(--badge-closed-bg);   color: var(--badge-closed-fg); }
+   .badge--closed::before   { background: var(--badge-closed-fg); }
+   .badge--progress { background: var(--badge-progress-bg); color: var(--badge-progress-fg); }
+   .badge--progress::before { background: var(--badge-progress-fg); }
+   .badge--pending  { background: var(--badge-pending-bg);  color: var(--badge-pending-fg); }
+   .badge--pending::before  { background: var(--badge-pending-fg); }
+   
+   /* Prioridades */
+   .badge--high { background: var(--prio-high-bg); color: var(--prio-high-fg); }
+   .badge--high::before { background: var(--prio-high-fg); }
+   .badge--medium, .badge--media { background: var(--prio-med-bg); color: var(--prio-med-fg); }
+   .badge--medium::before, .badge--media::before { background: var(--prio-med-fg); }
+   .badge--low, .badge--baja { background: var(--prio-low-bg); color: var(--prio-low-fg); }
+   .badge--low::before, .badge--baja::before { background: var(--prio-low-fg); }
+   
+   /* ── Agente / Cliente ── */
+   .ticket-user {
+     display: flex;
+     align-items: center;
+     gap: 7px;
+   }
+   
+   .ticket-user__avatar {
+     width: 26px;
+     height: 26px;
+     border-radius: 50%;
+     background: var(--accent-light);
+     color: var(--accent);
+     font-size: 11px;
+     font-weight: 600;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     flex-shrink: 0;
+     font-family: 'Figtree', sans-serif;
+     letter-spacing: 0.2px;
+   }
+   
+   .ticket-user__name {
+     color: var(--text-secondary);
+     font-size: 13.5px;
+   }
+   
+   .ticket-user--unassigned .ticket-user__name {
+     color: var(--text-muted);
+     font-style: italic;
+   }
+   
+   .ticket-user--unassigned .ticket-user__avatar {
+     background: var(--surface-2);
+     color: var(--text-muted);
+   }
+   
+   /* ── Acciones ── */
+   .ticket-actions {
+     display: flex;
+     align-items: center;
+     justify-content: flex-end;
+     gap: 6px;
+   }
+   
+   .btn-action {
+     display: inline-flex;
+     align-items: center;
+     text-decoration: none;
+     padding: 5px 12px;
+     border-radius: var(--radius-sm);
+     font-size: 12.5px;
+     font-weight: 500;
+     letter-spacing: 0.1px;
+     transition: background var(--transition), color var(--transition), transform var(--transition);
+     white-space: nowrap;
+     font-family: 'Figtree', sans-serif;
+   }
+   
+   .btn-action--ver {
+     background: var(--accent-light);
+     color: var(--accent);
+     border: 1px solid transparent;
+   }
+   
+   .btn-action--ver:hover {
+     background: var(--accent);
+     color: #fff;
+     transform: translateY(-1px);
+   }
+   
+   .btn-action--gestionar {
+     background: var(--surface-2);
+     color: var(--text-secondary);
+     border: 1px solid var(--border);
+   }
+   
+   .btn-action--gestionar:hover {
+     background: var(--text-primary);
+     color: var(--surface);
+     border-color: var(--text-primary);
+     transform: translateY(-1px);
+   }
+   
+   /* ── Estado vacío ── */
+   .ticket-empty {
+     text-align: center;
+     padding: 64px 32px;
+     color: var(--text-muted);
+   }
+   
+   .ticket-empty__icon {
+     font-size: 40px;
+     margin-bottom: 12px;
+     opacity: 0.4;
+   }
+   
+   .ticket-empty p {
+     font-size: 15px;
+     margin-bottom: 20px;
+   }
+   
+   /* ── Animación de entrada ── */
+   @keyframes fadeUp {
+     from { opacity: 0; transform: translateY(12px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   .ticket-page        { animation: fadeUp .35s ease both; }
+   .ticket-table tbody tr {
+     animation: fadeUp .25s ease both;
+   }
+   .ticket-table tbody tr:nth-child(1)  { animation-delay: .04s; }
+   .ticket-table tbody tr:nth-child(2)  { animation-delay: .08s; }
+   .ticket-table tbody tr:nth-child(3)  { animation-delay: .12s; }
+   .ticket-table tbody tr:nth-child(4)  { animation-delay: .16s; }
+   .ticket-table tbody tr:nth-child(5)  { animation-delay: .20s; }
+   .ticket-table tbody tr:nth-child(6)  { animation-delay: .24s; }
+   .ticket-table tbody tr:nth-child(n+7){ animation-delay: .28s; }
+   
+   /* ── Responsivo ── */
+   @media (max-width: 768px) {
+     .ticket-page { padding: 24px 16px 60px; }
+   
+     .ticket-table thead th:nth-child(5),
+     .ticket-table tbody td:nth-child(5) { display: none; } /* oculta Cliente en mobile */
+   
+     .ticket-table td, .ticket-table th { padding: 10px 10px; }
+     .ticket-table td:first-child, .ticket-table th:first-child { padding-left: 14px; }
+     .ticket-table td:last-child, .ticket-table th:last-child   { padding-right: 14px; }
+   
+     .ticket-header__title { font-size: 22px; }
+   }

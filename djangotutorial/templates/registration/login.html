@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="login-page">
+
+  {# ── Marca ── #}
+  <div class="login-brand">
+    <span class="login-brand__name">Task & Tickets</span>
+    <span class="login-brand__tag">Sistema de soporte</span>
+  </div>
+
+  {# ── Card ── #}
+  <div class="login-card">
+    <h2 class="login-card__title">Bienvenido</h2>
+    <p class="login-card__subtitle">Iniciá sesión para continuar</p>
+
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+
+      <div class="login-form-footer">
+        <button type="submit" class="btn-login">Entrar</button>
+      </div>
+    </form>
+  </div>
+
+</div>
+{% endblock %}
